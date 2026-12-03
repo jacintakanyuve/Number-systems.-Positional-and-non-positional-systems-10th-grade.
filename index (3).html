@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Информатика, 10 класс — Системы счисления. Позиционные и непозиционные системы (02.12.2026)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #3730a3;
+      --primary-dark: #1e1b4b;
+      --primary-light: #e0e7ff;
+      --secondary: #0369a1;
+      --secondary-light: #e0f2fe;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      font-size: 16px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #0369a1 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lesson-header h1 {
+      font-size: clamp(20px, 4vw, 27px);
+      line-height: 1.28;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lesson-subtitle {
+      font-size: 14px;
+      color: #e0e7ff;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #4338ca, #0284c7);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 50px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active small {
+      color: var(--primary);
+    }
+
+    .tab-btn.done {
+      border-color: #93c5fd;
+    }
+
+    /* Stage panels */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--text);
+      margin: 14px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .formula-box {
+      background: #eef2ff;
+      border: 2px solid #818cf8;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 18px;
+      text-align: center;
+      color: #1e1b4b;
+      overflow-x: auto;
+    }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    /* Mind Map */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mm-node {
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .mm-detail-box {
+      background: #f8fafc;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .mm-detail-box h4 {
+      color: var(--primary-dark);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    td.center, th.center {
+      text-align: center;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Interactive SVG & Simulator */
+    .svg-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .sim-box {
+      background: #f8fafc;
+      border: 1.5px solid #a5b4fc;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .digit-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 14px 0;
+    }
+
+    .digit-cell {
+      background: #ffffff;
+      border: 2px solid #4338ca;
+      border-radius: 10px;
+      padding: 10px 14px;
+      min-width: 82px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(55, 48, 163, 0.08);
+    }
+
+    .digit-cell .pos-idx {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6366f1;
+    }
+
+    .digit-cell .dig-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin: 2px 0;
+    }
+
+    .digit-cell .dig-weight {
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Practice Tasks */
+    .sort-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-item-text {
+      font-weight: 600;
+      font-size: 15px;
+      flex: 1 1 260px;
+    }
+
+    .sort-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .choice-pill.picked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .calc-field select, .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      background: #ffffff;
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+    }
+
+    .quiz-question h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .option-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .q-explain {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .q-explain.correct {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .q-explain.wrong {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* Result Certificate */
+    .result-card {
+      display: none;
+      border: 3px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .grade-5 { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .grade-4 { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+    .grade-3 { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+    .grade-2 { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge">Предмет: Информатика</span>
+        <span class="badge">10 класс</span>
+        <span class="badge">Дата урока: 02.12.2026</span>
+        <span class="badge">Время: 45 минут</span>
+      </div>
+      <h1>Системы счисления. Позиционные и непозиционные системы</h1>
+      <p class="lesson-subtitle">Углублённый интерактивный модуль (подготовка к ЕГЭ): классификация систем, развёрнутая форма записи чисел, римская нумерация и задачи с неизвестным основанием.</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="stageLabel">Этап 1 из 4: Ментальная карта и классификация систем</span>
+        <span id="progressPercent">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <nav class="nav-tabs" aria-label="Этапы урока">
+      <button class="tab-btn active" data-stage="1" onclick="goToStage(1)">
+        <span>1. Теория и карта</span>
+        <small>Типы систем счисления (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="2" onclick="goToStage(2)">
+        <span>2. Развёрнутая форма</span>
+        <small>Интерактивный анализатор (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="3" onclick="goToStage(3)">
+        <span>3. Практикум ЕГЭ</span>
+        <small>3 тренажёра (15 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="4" onclick="goToStage(4)">
+        <span>4. Самоконтроль</span>
+        <small>Итоговый тест (10 мин)</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <h2>1. Базовые понятия теории систем счисления</h2>
+        <p><strong>Система счисления (СС)</strong> — это знаковая система, в которой приняты определённые правила записи чисел. Знаки, с помощью которых записываются числа, называются <strong>цифрами</strong>, а их совокупность — <strong>алфавитом системы счисления</strong>.</p>
+        <p>По способу определения количественного значения цифр все системы счисления делятся на три историко-математических класса: <strong>унарные</strong>, <strong>непозиционные</strong> и <strong>позиционные</strong>.</p>
+
+        <!-- SVG Classification Mind Map -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="Классификация систем счисления">
+            <rect x="235" y="10" width="290" height="46" rx="12" fill="#3730a3"/>
+            <text x="380" y="38" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">СИСТЕМЫ СЧИСЛЕНИЯ</text>
+
+            <line x1="295" y1="56" x2="130" y2="96" stroke="#64748b" stroke-width="2.5"/>
+            <line x1="380" y1="56" x2="380" y2="96" stroke="#64748b" stroke-width="2.5"/>
+            <line x1="465" y1="56" x2="630" y2="96" stroke="#64748b" stroke-width="2.5"/>
+
+            <rect x="20" y="96" width="220" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="130" y="123" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">Унарная (единичная)</text>
+
+            <rect x="265" y="96" width="230" height="44" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+            <text x="380" y="123" text-anchor="middle" fill="#0c4a6e" font-size="14" font-weight="bold">Непозиционные СС</text>
+
+            <rect x="520" y="96" width="220" height="44" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="630" y="123" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Позиционные СС</text>
+
+            <text x="130" y="164" text-anchor="middle" fill="#334155" font-size="12">• Алфавит из 1 символа (|)</text>
+            <text x="130" y="184" text-anchor="middle" fill="#334155" font-size="12">• Значение = числу палочек</text>
+
+            <text x="380" y="164" text-anchor="middle" fill="#334155" font-size="12">• Вклад цифры не зависит от позиции</text>
+            <text x="380" y="184" text-anchor="middle" fill="#334155" font-size="12">• Римская, древнеегипетская,</text>
+            <text x="380" y="203" text-anchor="middle" fill="#334155" font-size="12">алфавитная (славянская)</text>
+
+            <text x="630" y="164" text-anchor="middle" fill="#334155" font-size="12">• Значение зависит от разряда</text>
+            <text x="630" y="184" text-anchor="middle" fill="#334155" font-size="12">• Основание q (q &ge; 2)</text>
+            <text x="630" y="203" text-anchor="middle" fill="#334155" font-size="12">• q = 2, 8, 10, 16, 60 (вавилонская)</text>
+          </svg>
+        </div>
+
+        <div class="callout-info">
+          <strong>Интерактивная ментальная карта:</strong> нажимайте на узлы ниже, чтобы подробно разобрать особенности каждого типа систем счисления.
+        </div>
+
+        <div class="mindmap-grid" id="mindmapNodes">
+          <button class="mm-node selected" onclick="selectMindNode(0, this)">
+            <span>1. Унарная система счисления</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(1, this)">
+            <span>2. Непозиционные системы</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(2, this)">
+            <span>3. Римская система счисления</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(3, this)">
+            <span>4. Позиционные системы</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(4, this)">
+            <span>5. Компьютерные СС (2, 8, 16)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(5, this)">
+            <span>6. Смешанные системы</span>
+            <span>&#9662;</span>
+          </button>
+        </div>
+
+        <div class="mm-detail-box" id="mmDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Сравнительная таблица: позиционные и непозиционные системы</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Критерий сравнения</th>
+                <th>Непозиционные системы (на примере римской)</th>
+                <th>Позиционные системы (основание q &ge; 2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Количественный вклад цифры</strong></td>
+                <td>Фиксирован и не зависит от места цифры в записи (например, X всегда означает 10)</td>
+                <td>Определяется значением самой цифры и её позицией (разрядом), умножается на вес разряда q<sup>k</sup></td>
+              </tr>
+              <tr>
+                <td><strong>Наличие нуля (0)</strong></td>
+                <td>Цифра «ноль» отсутствует, так как не нужно обозначать пустой разряд</td>
+                <td>Ноль обязателен для обозначения отсутствия единиц в соответствующем разряде</td>
+              </tr>
+              <tr>
+                <td><strong>Запись сколь угодно больших чисел</strong></td>
+                <td>Требует введения новых символов (для больших чисел запись становится громоздкой)</td>
+                <td>Любое сколь угодно большое число записывается конечным набором цифр алфавита</td>
+              </tr>
+              <tr>
+                <td><strong>Сложность арифметики</strong></td>
+                <td>Сложные алгоритмы сложения и умножения (непригодны для быстрых вычислений)</td>
+                <td>Единые и простые поразрядные алгоритмы сложения, вычитания, умножения и деления</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStage(2)">Перейти к этапу 2: Развёрнутая форма и анализатор &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-panel" id="stage-2">
+      <div class="card">
+        <h2>1. Развёрнутая форма записи числа в позиционной СС</h2>
+        <p>В позиционной системе с основанием <strong>q</strong> (где <em>q</em> — натуральное число, <em>q &ge; 2</em>) любое число <strong>A<sub>q</sub></strong> представляется в виде суммы произведений его цифр на соответствующие степени основания:</p>
+
+        <div class="formula-box">
+          A<sub>q</sub> = a<sub>n&minus;1</sub>&middot;q<sup>n&minus;1</sup> + a<sub>n&minus;2</sub>&middot;q<sup>n&minus;2</sup> + &hellip; + a<sub>1</sub>&middot;q<sup>1</sup> + a<sub>0</sub>&middot;q<sup>0</sup> + a<sub>&minus;1</sub>&middot;q<sup>&minus;1</sup> + &hellip; + a<sub>&minus;m</sub>&middot;q<sup>&minus;m</sup>
+        </div>
+
+        <ul>
+          <li><strong>a<sub>i</sub></strong> — цифры числа, принадлежащие алфавиту системы: <code>0 &le; a<sub>i</sub> &le; q &minus; 1</code>. Следовательно, максимальная цифра в системе с основанием <em>q</em> всегда равна <code>q &minus; 1</code>.</li>
+          <li><strong>Нумерация разрядов:</strong> для целой части разряды нумеруются справа налево, начиная с <strong>0</strong> (0, 1, 2, &hellip;, n&minus;1); для дробной части — слева направо после запятой с отрицательными индексами (&minus;1, &minus;2, &hellip;, &minus;m).</li>
+          <li><strong>Пример с дробной частью:</strong> <code>101,11<sub>2</sub> = 1&middot;2<sup>2</sup> + 0&middot;2<sup>1</sup> + 1&middot;2<sup>0</sup> + 1&middot;2<sup>&minus;1</sup> + 1&middot;2<sup>&minus;2</sup> = 4 + 0 + 1 + 0,5 + 0,25 = 5,75<sub>10</sub></code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Интерактивный анализатор развёрнутой формы числа</h2>
+        <p>Выберите основание системы счисления и введите число (допускаются целые и дробные числа через запятую или точку, например <code>1011,1</code> или <code>2F</code>), чтобы увидеть раскладку по разрядам и точный перевод в десятичную систему:</p>
+
+        <div class="sim-box">
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="simBase">Основание системы счисления (q):</label>
+              <select id="simBase" onchange="runDecomposer()">
+                <option value="2">Двоичная (q = 2, алфавит: 0–1)</option>
+                <option value="8">Восьмеричная (q = 8, алфавит: 0–7)</option>
+                <option value="16" selected>Шестнадцатеричная (q = 16, алфавит: 0–9, A–F)</option>
+                <option value="5">Пятеричная (q = 5, алфавит: 0–4)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="simNumber">Число в выбранной системе:</label>
+              <input type="text" id="simNumber" class="text-input" value="3A,8" oninput="runDecomposer()" placeholder="Например: 3A,8">
+            </div>
+          </div>
+
+          <div id="simError" class="feedback-box err"></div>
+          <div class="digit-cards" id="simDigitCards"></div>
+          <div class="callout-info" id="simExpandedOutput"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Интерактивный разбор римской системы счисления</h2>
+        <p>В римской нумерации используются 7 базовых узловых знаков: <strong>I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000</strong>. Если меньшая цифра стоит <strong>справа</strong> от большей, она прибавляется; если <strong>слева</strong> — вычитается (только I перед V, X; X перед L, C; C перед D, M).</p>
+
+        <div class="sim-box">
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="romanSelect">Выберите пример римского числа для пошагового анализа:</label>
+              <select id="romanSelect" onchange="analyzeRoman()">
+                <option value="MCMXCIV">MCMXCIV (год рождения стандарта HTML 2.0)</option>
+                <option value="CDXLIV">CDXLIV (все вычитательные пары)</option>
+                <option value="MMXXVI">MMXXVI (текущий 2026 год)</option>
+                <option value="DCCCLXXXVIII">DCCCLXXXVIII (самое длинное число до 1000)</option>
+              </select>
+            </div>
+          </div>
+          <div id="romanBreakdown" class="callout"></div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(1)">&larr; Назад к этапу 1</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">Перейти к этапу 3: Практикум ЕГЭ &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-panel" id="stage-3">
+      <!-- Practice 1 -->
+      <div class="card">
+        <h2>Тренажёр 1. Определение типа системы счисления по свойствам</h2>
+        <p>Для каждого из 6 утверждений определите, к какому классу систем счисления оно относится:</p>
+        <div id="sortContainer"></div>
+        <button class="btn btn-primary" onclick="checkSortTask()">Проверить классификацию</button>
+        <div class="feedback-box" id="sortFeedback"></div>
+      </div>
+
+      <!-- Practice 2 -->
+      <div class="card">
+        <h2>Тренажёр 2. Перевод из позиционных и непозиционных систем в 10-ю СС</h2>
+        <p>Вычислите десятичные эквиваленты трёх чисел, используя развёрнутую форму записи и правила римской нумерации:</p>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="conv1">1) Число 10110,1<sub>2</sub> в десятичной СС:</label>
+            <input type="text" id="conv1" class="text-input" placeholder="Например: 22,5">
+          </div>
+          <div class="calc-field">
+            <label for="conv2">2) Число 2B<sub>16</sub> в десятичной СС:</label>
+            <input type="text" id="conv2" class="text-input" placeholder="Например: 43">
+          </div>
+          <div class="calc-field">
+            <label for="conv3">3) Римское число CMXLIX в десятичной СС:</label>
+            <input type="text" id="conv3" class="text-input" placeholder="Например: 949">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="checkConvTask()">Проверить ответы</button>
+        <div class="feedback-box" id="convFeedback"></div>
+      </div>
+
+      <!-- Practice 3 -->
+      <div class="card">
+        <h2>Тренажёр 3. Определение неизвестного основания системы (формат ЕГЭ)</h2>
+        <p><strong>Задача:</strong> запись десятичного числа <strong>43<sub>10</sub></strong> в системе счисления с основанием <strong>N</strong> оканчивается на цифру <strong>3</strong> и состоит из <strong>двух цифр</strong> (то есть <code>43<sub>10</sub> = a3<sub>N</sub></code>, где <code>a</code> — первая цифра числа). Укажите все подходящие натуральные основания <strong>N</strong> и найдите сумму этих оснований.</p>
+
+        <div class="callout">
+          <strong>Подсказка для решения:</strong><br>
+          1) Так как в записи есть цифра <code>3</code>, основание должно удовлетворять условию <code>N &gt; 3</code>.<br>
+          2) Так как число двузначное в системе с основанием <code>N</code>, выполняется двойное неравенство <code>N<sup>1</sup> &le; 43 &lt; N<sup>2</sup></code> (откуда <code>N &ge; 7</code>).<br>
+          3) По развёрнутой форме: <code>a&middot;N + 3 = 43 &rArr; a&middot;N = 40</code>, значит <code>N</code> является делителем числа <strong>40</strong>, при этом <code>N &ge; 7</code>.
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="baseDivisors">1. Какие делители числа 40 подходят под условие N &ge; 7?</label>
+            <select id="baseDivisors">
+              <option value="">-- Выберите набор оснований --</option>
+              <option value="8_10_20_40">8, 10, 20, 40</option>
+              <option value="4_5_8_10">4, 5, 8, 10</option>
+              <option value="5_8_10_20_40">5, 8, 10, 20, 40</option>
+              <option value="8_10_20">8, 10, 20</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="baseSum">2. Чему равна сумма всех подходящих оснований N?</label>
+            <select id="baseSum">
+              <option value="">-- Выберите сумму --</option>
+              <option value="38">38</option>
+              <option value="78">78</option>
+              <option value="83">83</option>
+              <option value="90">90</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="checkBaseEqTask()">Проверить решение</button>
+        <div class="feedback-box" id="baseEqFeedback"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(2)">&larr; Назад к этапу 2</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">Перейти к этапу 4: Итоговый тест &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <h2>Итоговый самоконтроль по теме урока</h2>
+        <p>Выполните 7 заданий (включая задания базового и повышенного уровня ЕГЭ) для получения итоговой отметки.</p>
+
+        <div class="calc-grid" style="margin-bottom: 16px;">
+          <div class="calc-field">
+            <label for="studentName">Фамилия и имя ученика (по желанию):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="Например: Ковалёв Дмитрий">
+          </div>
+          <div class="calc-field">
+            <label for="studentClass">Класс:</label>
+            <input type="text" id="studentClass" class="text-input" value="10 класс">
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button class="btn btn-success" onclick="gradeQuiz()">Завершить тест и получить оценку</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Очистить ответы</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-card" id="resultCard">
+          <h2>Результат прохождения урока</h2>
+          <p><strong>Предмет:</strong> Информатика &bull; <span id="resClass">10 класс</span></p>
+          <p><strong>Тема урока:</strong> Системы счисления. Позиционные и непозиционные системы</p>
+          <p><strong>Дата проведения урока:</strong> 02.12.2026</p>
+          <p id="resStudentRow" style="display: none;"><strong>Ученик:</strong> <span id="resStudentName"></span></p>
+          <hr style="border: none; border-top: 1px solid #cbd5e1; margin: 12px 0;">
+          <p><strong>Выполнение практикума:</strong> <span id="resPracticeStatus">0 из 3 тренажёров</span></p>
+          <p><strong>Результат итогового теста:</strong> <span id="resScoreText">0 из 7 (0%)</span></p>
+          <div id="resGradeBadge" class="grade-badge grade-5">Оценка: 5 (Отлично)</div>
+          <p style="font-size: 14px; color: #475569; margin-top: 8px;">Совет: сделайте скриншот этого окна и отправьте преподавателю для выставления оценки в журнал.</p>
+          <div style="margin-top: 14px;">
+            <button class="btn btn-primary" onclick="resetQuiz()">Пройти тест заново</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(3)">&larr; Назад к практикуму</button>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Stage Navigation
+    const stageTitles = {
+      1: "Этап 1 из 4: Ментальная карта и классификация систем",
+      2: "Этап 2 из 4: Развёрнутая форма и интерактивный анализатор",
+      3: "Этап 3 из 4: Интерактивный практикум ЕГЭ (3 тренажёра)",
+      4: "Этап 4 из 4: Итоговый самоконтроль и оценка"
+    };
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('stage-' + num).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const s = Number(btn.getAttribute('data-stage'));
+        btn.classList.toggle('active', s === num);
+        if (s < num) btn.classList.add('done');
+      });
+
+      document.getElementById('stageLabel').textContent = stageTitles[num];
+      document.getElementById('progressPercent').textContent = (num * 25) + '%';
+      document.getElementById('progressFill').style.width = (num * 25) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mind Map Data
+    const mindNodesData = [
+      {
+        title: "1. Унарная (единичная) система счисления",
+        body: "<p>Исторически первая система записи чисел (зарубки, узелки, счётные палочки). В алфавите всего <strong>один символ</strong> (например, <code>|</code>).</p><ul><li><strong>Принцип:</strong> количественный эквивалент числа равен количеству записанных символов (<code>||||| = 5</code>).</li><li><strong>Недостаток:</strong> длина записи растёт линейно с величиной числа — невозможно компактно записывать большие числа.</li></ul>"
+      },
+      {
+        title: "2. Непозиционные системы счисления",
+        body: "<p>Системы, в которых количественный эквивалент каждой цифры постоянен и <strong>не зависит от её положения (разряда)</strong> в записи числа.</p><ul><li><strong>Примеры:</strong> древнеегипетская иероглифическая, древнегреческая (аттическая), славянская кириллическая (с титлами), римская.</li><li><strong>Особенность:</strong> для записи десятков, сотен и тысяч вводятся принципиально новые знаки, а цифра «0» отсутствует.</li></ul>"
+      },
+      {
+        title: "3. Римская система счисления",
+        body: "<p>Классический пример непозиционной системы, применяемый для нумерации глав, веков и циферблатов.</p><ul><li><strong>Узловые числа:</strong> I (1), V (5), X (10), L (50), C (100), D (500), M (1000).</li><li><strong>Алгоритмические числа:</strong> образуются сложением (<code>VI = 5 + 1 = 6</code>) и вычитанием (<code>IV = 5 &minus; 1 = 4</code>, <code>XC = 100 &minus; 10 = 90</code>). Подряд ставится не более трёх одинаковых знаков (кроме M).</li></ul>"
+      },
+      {
+        title: "4. Позиционные системы счисления",
+        body: "<p>В позиционной системе значение каждой цифры напрямую <strong>зависит от её позиции (разряда)</strong> в числе.</p><ul><li><strong>Основание q (q &ge; 2):</strong> определяет, во сколько раз вес старшего разряда больше веса соседнего младшего разряда.</li><li><strong>Алфавит:</strong> состоит из <em>q</em> цифр от <code>0</code> до <code>q &minus; 1</code>. Например, в троичной системе используются только цифры 0, 1, 2.</li></ul>"
+      },
+      {
+        title: "5. Системы счисления в информатике (q = 2, 8, 16)",
+        body: "<p>В архитектуре ЭВМ используются системы с основаниями, являющимися степенями двойки:</p><ul><li><strong>Двоичная (q = 2):</strong> алфавит {0, 1} — внутреннее представление данных и команд процессора.</li><li><strong>Восьмеричная (q = 8):</strong> алфавит {0..7} — 1 цифра кодирует ровно 3 бита (триаду).</li><li><strong>Шестнадцатеричная (q = 16):</strong> алфавит {0..9, A(10), B(11), C(12), D(13), E(14), F(15)} — 1 цифра кодирует ровно 4 бита (тетраду) и используется для записи адресов памяти и цветов RGB.</li></ul>"
+      },
+      {
+        title: "6. Смешанные системы счисления",
+        body: "<p>Системы, в которых вес каждого разряда определяется не степенями одного основания, а последовательностью различных оснований:</p><ul><li><strong>Пример из жизни — измерение времени:</strong> 1 сутки = 24 часа, 1 час = 60 минут, 1 минута = 60 секунд.</li><li><strong>Двоично-десятичная система (BCD):</strong> каждая десятичная цифра кодируется четырьмя двоичными битами (тетрадой).</li></ul>"
+      }
+    ];
+
+    function selectMindNode(index, btnEl) {
+      document.querySelectorAll('#mindmapNodes .mm-node').forEach(b => b.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+      const item = mindNodesData[index];
+      document.getElementById('mmDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // Interactive Number Decomposer
+    function charToVal(ch) {
+      const up = ch.toUpperCase();
+      if (up >= '0' && up <= '9') return up.charCodeAt(0) - 48;
+      if (up >= 'A' && up <= 'Z') return up.charCodeAt(0) - 55;
+      return -1;
+    }
+
+    function runDecomposer() {
+      const base = Number(document.getElementById('simBase').value);
+      const rawInput = document.getElementById('simNumber').value.trim().replace(/\s+/g, '');
+      const errBox = document.getElementById('simError');
+      const cardsBox = document.getElementById('simDigitCards');
+      const outBox = document.getElementById('simExpandedOutput');
+
+      errBox.style.display = 'none';
+      cardsBox.innerHTML = '';
+      outBox.innerHTML = '';
+
+      if (!rawInput) {
+        errBox.textContent = "Введите число для разложения по разрядам.";
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const normalized = rawInput.replace('.', ',');
+      const parts = normalized.split(',');
+      if (parts.length > 2) {
+        errBox.textContent = "Ошибка: в числе может быть только один разделитель дробной части.";
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const intPart = parts[0] || "0";
+      const fracPart = parts[1] || "";
+
+      const allDigits = [];
+      for (let i = 0; i < intPart.length; i++) {
+        const val = charToVal(intPart[i]);
+        if (val < 0 || val >= base) {
+          errBox.textContent = `Ошибка: символ «${intPart[i]}» недопустим в системе с основанием ${base} (разрешены цифры со значениями от 0 до ${base - 1}).`;
+          errBox.style.display = 'block';
+          return;
+        }
+        allDigits.push({ ch: intPart[i].toUpperCase(), val: val, power: intPart.length - 1 - i });
+      }
+
+      for (let j = 0; j < fracPart.length; j++) {
+        const val = charToVal(fracPart[j]);
+        if (val < 0 || val >= base) {
+          errBox.textContent = `Ошибка: символ «${fracPart[j]}» недопустим в системе с основанием ${base}.`;
+          errBox.style.display = 'block';
+          return;
+        }
+        allDigits.push({ ch: fracPart[j].toUpperCase(), val: val, power: -(j + 1) });
+      }
+
+      let totalDecimal = 0;
+      const terms = [];
+
+      allDigits.forEach(d => {
+        const termVal = d.val * Math.pow(base, d.power);
+        totalDecimal += termVal;
+        terms.push(`${d.val}&middot;${base}<sup>${d.power}</sup>`);
+      });
+
+      cardsBox.innerHTML = allDigits.map(d => `
+        <div class="digit-cell">
+          <div class="pos-idx">Разряд k = ${d.power}</div>
+          <div class="dig-val">${d.ch}</div>
+          <div class="dig-weight">${d.val} &times; ${base}<sup>${d.power}</sup></div>
+        </div>
+      `).join('');
+
+      const roundedTotal = Number(totalDecimal.toFixed(6));
+      outBox.innerHTML = `
+        <strong>Развёрнутая форма:</strong> ${normalized}<sub>${base}</sub> = ${terms.join(' + ')}<br>
+        <strong>Десятичный эквивалент:</strong> ${roundedTotal}<sub>10</sub>
+      `;
+    }
+
+    // Roman Numeral Analyzer
+    const romanExplanations = {
+      "MCMXCIV": "<strong>MCMXCIV = 1994:</strong><br>• <code>M</code> = 1000<br>• <code>CM</code> = 1000 &minus; 100 = 900 (C стоит слева от M — вычитание)<br>• <code>XC</code> = 100 &minus; 10 = 90 (X стоит слева от C — вычитание)<br>• <code>IV</code> = 5 &minus; 1 = 4 (I стоит слева от V — вычитание)<br><strong>Сумма:</strong> 1000 + 900 + 90 + 4 = <strong>1994</strong>.",
+      "CDXLIV": "<strong>CDXLIV = 444:</strong><br>• <code>CD</code> = 500 &minus; 100 = 400<br>• <code>XL</code> = 50 &minus; 10 = 40<br>• <code>IV</code> = 5 &minus; 1 = 4<br><strong>Сумма:</strong> 400 + 40 + 4 = <strong>444</strong>.",
+      "MMXXVI": "<strong>MMXXVI = 2026:</strong><br>• <code>MM</code> = 1000 + 1000 = 2000<br>• <code>XX</code> = 10 + 10 = 20<br>• <code>VI</code> = 5 + 1 = 6<br><strong>Сумма:</strong> 2000 + 20 + 6 = <strong>2026</strong>.",
+      "DCCCLXXXVIII": "<strong>DCCCLXXXVIII = 888:</strong><br>• <code>DCCC</code> = 500 + 100 + 100 + 100 = 800<br>• <code>LXXX</code> = 50 + 10 + 10 + 10 = 80<br>• <code>VIII</code> = 5 + 1 + 1 + 1 = 8<br><strong>Сумма:</strong> 800 + 80 + 8 = <strong>888</strong> (пример громоздкости непозиционной записи)."
+    };
+
+    function analyzeRoman() {
+      const key = document.getElementById('romanSelect').value;
+      document.getElementById('romanBreakdown').innerHTML = romanExplanations[key];
+    }
+
+    // Practice 1: Sorting
+    const sortItemsData = [
+      { id: 0, text: "Количественный вклад цифры зависит от её разряда и основания q", type: "pos" },
+      { id: 1, text: "В алфавите системы присутствует всего один символ (палочка или узелок)", type: "unar" },
+      { id: 2, text: "В записи числа используется правило: меньший знак слева вычитается из большего", type: "nepos" },
+      { id: 3, text: "Цифра 0 отсутствует, а для записи тысяч вводятся отдельные новые буквы-знаки", type: "nepos" },
+      { id: 4, text: "Максимальная цифра алфавита всегда равна q − 1", type: "pos" },
+      { id: 5, text: "Длина записи числа прямо пропорциональна его величине", type: "unar" }
+    ];
+    const userSortAnswers = {};
+    let practiceSolved = [false, false, false];
+
+    function renderSortTask() {
+      const container = document.getElementById('sortContainer');
+      container.innerHTML = sortItemsData.map(item => `
+        <div class="sort-item">
+          <div class="sort-item-text">${item.text}</div>
+          <div class="sort-btns">
+            <button class="choice-pill" id="sort-${item.id}-unar" onclick="pickSort(${item.id}, 'unar')">Унарная</button>
+            <button class="choice-pill" id="sort-${item.id}-nepos" onclick="pickSort(${item.id}, 'nepos')">Непозиционная</button>
+            <button class="choice-pill" id="sort-${item.id}-pos" onclick="pickSort(${item.id}, 'pos')">Позиционная</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function pickSort(id, val) {
+      userSortAnswers[id] = val;
+      ['unar', 'nepos', 'pos'].forEach(k => {
+        document.getElementById(`sort-${id}-${k}`).classList.toggle('picked', val === k);
+      });
+    }
+
+    function checkSortTask() {
+      const fb = document.getElementById('sortFeedback');
+      if (Object.keys(userSortAnswers).length < sortItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите класс системы счисления для всех 6 утверждений.";
+        return;
+      }
+      let correct = 0;
+      sortItemsData.forEach(item => {
+        if (userSortAnswers[item.id] === item.type) correct++;
+      });
+      if (correct === sortItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Отлично! Все 6 утверждений классифицированы абсолютно верно (6 из 6).";
+        practiceSolved[0] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = `Верно определено ${correct} из 6. Проверьте различия между унарной, непозиционной и позиционной системами.`;
+      }
+    }
+
+    // Practice 2: Conversions
+    function checkConvTask() {
+      const c1 = document.getElementById('conv1').value.trim().replace('.', ',');
+      const c2 = document.getElementById('conv2').value.trim();
+      const c3 = document.getElementById('conv3').value.trim();
+      const fb = document.getElementById('convFeedback');
+
+      if (!c1 || !c2 || !c3) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Заполните все три поля ответа перед проверкой.";
+        return;
+      }
+
+      const ok1 = (c1 === "22,5");
+      const ok2 = (c2 === "43");
+      const ok3 = (c3 === "949");
+
+      if (ok1 && ok2 && ok3) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Безупречно! 10110,1₂ = 16 + 4 + 2 + 0,5 = 22,5; 2B₁₆ = 2·16 + 11 = 43; CMXLIX = 900 + 40 + 9 = 949.";
+        practiceSolved[1] = true;
+      } else {
+        const hints = [];
+        if (!ok1) hints.push("1) 10110,1₂ = 1·2⁴ + 0·2³ + 1·2² + 1·2¹ + 0·2⁰ + 1·2⁻¹ = 16 + 4 + 2 + 0,5 = 22,5");
+        if (!ok2) hints.push("2) 2B₁₆ = 2·16¹ + 11·16⁰ = 32 + 11 = 43");
+        if (!ok3) hints.push("3) CMXLIX = (1000−100) + (50−10) + (10−1) = 900 + 40 + 9 = 949");
+        fb.className = "feedback-box err";
+        fb.textContent = "Есть неточности. Разбор: " + hints.join("; ");
+      }
+    }
+
+    // Practice 3: Unknown Base Equation
+    function checkBaseEqTask() {
+      const divs = document.getElementById('baseDivisors').value;
+      const sum = document.getElementById('baseSum').value;
+      const fb = document.getElementById('baseEqFeedback');
+
+      if (!divs || !sum) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите ответы в обоих выпадающих списках.";
+        return;
+      }
+
+      if (divs === "8_10_20_40" && sum === "78") {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Верно! Делители 40, которые не меньше 7: 8, 10, 20 и 40 (проверка: 43₁₀ = 53₈ = 43₁₀ = 23₂₀ = 13₄₀). Их сумма: 8 + 10 + 20 + 40 = 78.";
+        practiceSolved[2] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Ошибка. Делители числа 40: 1, 2, 4, 5, 8, 10, 20, 40. Из условия двузначности N ≤ 43 < N² следует N ≥ 7. Подходят 8, 10, 20, 40; их сумма равна 78.";
+      }
+    }
+
+    // Quiz Data (7 questions, 10th grade / EGE depth)
+    const quizData = [
+      {
+        type: "single",
+        q: "1. В чём заключается главное отличие позиционной системы счисления от непозиционной?",
+        options: [
+          "В позиционной системе используется только латинский алфавит",
+          "В позиционной системе количественный вклад цифры зависит от её позиции (разряда) в записи числа",
+          "В позиционной системе нельзя записывать дробные числа",
+          "В непозиционной системе основание всегда равно 10"
+        ],
+        answer: 1,
+        explain: "В позиционной СС значение цифры умножается на вес её разряда q^k, тогда как в непозиционной вклад цифры фиксирован."
+      },
+      {
+        type: "single",
+        q: "2. Какое минимальное основание может иметь позиционная система счисления, в которой записано число 3074?",
+        options: [
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        answer: 1,
+        explain: "Максимальная цифра в записи числа — 7. Так как цифры в системе с основанием q принимают значения от 0 до q−1, минимальное основание q = 7 + 1 = 8."
+      },
+      {
+        type: "single",
+        q: "3. Чему равно десятичное значение числа 1A,4₁₆?",
+        options: [
+          "26,25",
+          "26,4",
+          "17,25",
+          "30,5"
+        ],
+        answer: 0,
+        explain: "1A,4₁₆ = 1·16¹ + 10·16⁰ + 4·16⁻¹ = 16 + 10 + 4/16 = 26 + 0,25 = 26,25."
+      },
+      {
+        type: "multi",
+        q: "4. Выберите ДВА верных утверждения о римской системе счисления:",
+        options: [
+          "Римская система относится к непозиционным системам счисления",
+          "В римской системе для обозначения отсутствующего разряда используется символ 0",
+          "Если меньшая цифра стоит слева от большей (например, XC), её значение вычитается",
+          "Алфавит римской системы состоит из 10 базовых знаков"
+        ],
+        answers: [0, 2],
+        explain: "Римская система является непозиционной, нуля в ней нет, а меньший знак слева от большего вычитается (XC = 100 − 10 = 90)."
+      },
+      {
+        type: "single",
+        q: "5. Сколько значащих нулей содержится в двоичной записи числа 2⁶ + 2³ + 1?",
+        options: [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        answer: 1,
+        explain: "2⁶ + 2³ + 2⁰ = 1001001₂. Всего в записи 7 разрядов (от 6-го до 0-го), из них три единицы и 7 − 3 = 4 значащих нуля."
+      },
+      {
+        type: "number",
+        q: "6. Решите уравнение в позиционных системах счисления: 24ₓ + 13ₓ = 41ₓ. Найдите основание системы счисления x. (Введите одно число)",
+        validAnswers: ["6"],
+        explain: "Переведём в 10-ю СС: (2x + 4) + (1x + 3) = 4x + 1 ⇒ 3x + 7 = 4x + 1 ⇒ x = 6 (все цифры 1, 2, 3, 4 меньше 6)."
+      },
+      {
+        type: "single",
+        q: "7. Почему в непозиционных системах счисления не требуется цифра «ноль»?",
+        options: [
+          "Потому что в древности не умели складывать числа",
+          "Потому что каждый разряд (десятки, сотни, тысячи) обозначается собственным уникальным символом, и пустой разряд просто пропускается",
+          "Потому что вместо нуля всегда писали букву O",
+          "Потому что в непозиционных системах нельзя записать числа больше 100"
+        ],
+        answer: 1,
+        explain: "В непозиционных СС значение не зависит от позиции, поэтому не нужно фиксировать пустой разряд нулём (например, 2005 записывается как MMV)."
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, idx) => {
+        let inputsHtml = "";
+        if (item.type === "single") {
+          inputsHtml = item.options.map((opt, oIdx) => `
+            <label class="option-label">
+              <input type="radio" name="q_${idx}" value="${oIdx}">
+              <span>${opt}</span>
+            </label>
+          `).join('');
+        } else if (item.type === "multi") {
+          inputsHtml = item.options.map((opt, oIdx) => `
+            <label class="option-label">
+              <input type="checkbox" name="q_${idx}" value="${oIdx}">
+              <span>${opt}</span>
+            </label>
+          `).join('');
+        } else if (item.type === "number") {
+          inputsHtml = `<input type="text" id="q_num_${idx}" class="text-input" placeholder="Введите основание x (например: 6)">`;
+        }
+        return `
+          <div class="quiz-question" id="q_block_${idx}">
+            <h4>${item.q}</h4>
+            ${inputsHtml}
+            <div class="q-explain" id="q_exp_${idx}"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+
+      quizData.forEach((item, idx) => {
+        const expEl = document.getElementById(`q_exp_${idx}`);
+        let isCorrect = false;
+
+        if (item.type === "single") {
+          const checked = document.querySelector(`input[name="q_${idx}"]:checked`);
+          if (checked && Number(checked.value) === item.answer) {
+            isCorrect = true;
+          }
+        } else if (item.type === "multi") {
+          const checkedNodes = Array.from(document.querySelectorAll(`input[name="q_${idx}"]:checked`));
+          const vals = checkedNodes.map(n => Number(n.value)).sort((a, b) => a - b);
+          const expected = [...item.answers].sort((a, b) => a - b);
+          if (vals.length === expected.length && vals.every((v, i) => v === expected[i])) {
+            isCorrect = true;
+          }
+        } else if (item.type === "number") {
+          const raw = (document.getElementById(`q_num_${idx}`).value || "").trim().toLowerCase();
+          if (item.validAnswers.includes(raw)) {
+            isCorrect = true;
+          }
+        }
+
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Верно!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Ошибка.</strong> " + item.explain;
+        }
+      });
+
+      const total = quizData.length;
+      const pct = Math.round((score / total) * 100);
+      let gradeText = "";
+      let gradeClass = "";
+
+      if (pct >= 85) {
+        gradeText = "Оценка: 5 (Отлично)";
+        gradeClass = "grade-5";
+      } else if (pct >= 70) {
+        gradeText = "Оценка: 4 (Хорошо)";
+        gradeClass = "grade-4";
+      } else if (pct >= 50) {
+        gradeText = "Оценка: 3 (Удовлетворительно)";
+        gradeClass = "grade-3";
+      } else {
+        gradeText = "Оценка: 2 (Нужно повторить материал)";
+        gradeClass = "grade-2";
+      }
+
+      const sName = document.getElementById('studentName').value.trim();
+      const sClass = document.getElementById('studentClass').value.trim() || "10 класс";
+      const practiceCount = practiceSolved.filter(Boolean).length;
+
+      document.getElementById('resClass').textContent = sClass;
+      if (sName) {
+        document.getElementById('resStudentName').textContent = sName;
+        document.getElementById('resStudentRow').style.display = "block";
+      } else {
+        document.getElementById('resStudentRow').style.display = "none";
+      }
+
+      document.getElementById('resPracticeStatus').textContent = `${practiceCount} из 3 тренажёров выполнено`;
+      document.getElementById('resScoreText').textContent = `${score} из ${total} баллов (${pct}%)`;
+
+      const badge = document.getElementById('resGradeBadge');
+      badge.textContent = gradeText;
+      badge.className = "grade-badge " + gradeClass;
+
+      const resCard = document.getElementById('resultCard');
+      resCard.classList.add('visible');
+      resCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('resultCard').classList.remove('visible');
+    }
+
+    // Initialize interactive blocks on load
+    selectMindNode(0, document.querySelector('#mindmapNodes .mm-node'));
+    runDecomposer();
+    analyzeRoman();
+    renderSortTask();
+    renderQuiz();
+  </script>
+</body>
+</html>
